@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_text.history_details }} · Lycora Lens{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">{{ page_text.history }}</span><h1>{{ page_text.history_details }}</h1><p>{{ page_text.history_date }}: <time>{{ record.created_at }}</time></p></section>
+<article class="history-card history-detail">
+    <dl><div><dt>{{ page_text.history_rgb }}</dt><dd>{{ record.rgb_disease|replace('_', ' ') }} · {{ '%.1f'|format(record.rgb_confidence * 100) }}%</dd></div>
+        <div><dt>{{ page_text.history_thermal }}</dt><dd>{{ record.thermal_severity|title }} · {{ '%.1f'|format(record.thermal_confidence * 100) }}%</dd></div>
+        <div><dt>{{ text('combined_assessment') }}</dt><dd>{{ record.fusion_assessment or text('fusion_incomplete') }}</dd></div>
+        <div><dt>{{ text('limitations') }}</dt><dd>{{ record.limitations or text('experimental_warning') }}</dd></div></dl>
+    <form method="post" action="{{ url_for('history_delete', analysis_id=record.id) }}" onsubmit="return confirm({{ page_text.history_delete_confirm|tojson }});">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-quiet" type="submit">{{ page_text.history_delete }}</button>
+    </form>
+</article>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ text('login_title') }} · Lycora Lens{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="welcome-panel">
+        <span class="eyebrow">LYCORA LENS</span>
+        <h1>{{ text('login_title') }}</h1>
+        <p>{{ text('login_intro') }}</p>
+        <div class="field-art" aria-hidden="true"><span class="sun"></span><span class="field field-one"></span><span class="field field-two"></span><span class="field field-three"></span><span class="plant plant-one">♧</span><span class="plant plant-two">♧</span></div>
+    </div>
+    <div class="auth-card">
+        <h2>{{ text('login_title') }}</h2>
+        <p class="muted">{{ text('login_intro') }}</p>
+        <form method="post" action="{{ url_for('login') }}" class="form-stack">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="identity">{{ text('identity') }}</label>
+            <input id="identity" name="identity" type="text" autocomplete="username" maxlength="254" required>
+            <label for="password">{{ text('password') }}</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button button-primary button-wide" type="submit">{{ text('login') }}</button>
+        </form>
+        <p class="auth-switch">{{ text('new_here') }} <a href="{{ url_for('register') }}">{{ text('create_account') }}</a></p>
+    </div>
+</section>
+{% endblock %}

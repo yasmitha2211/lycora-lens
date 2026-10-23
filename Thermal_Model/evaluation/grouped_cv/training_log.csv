@@ -1,0 +1,16 @@
+fold,method,train_n,validation_n,train_only_thresholds,fit_seconds,predict_seconds,checkpoint
+1,dino_frozen_linear_probe,611,197,"[28.290720802307128, 29.565888315200805]",0.07528659998206422,0.0010329000069759786,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\dino_frozen_linear_probe_fold1.joblib
+1,mobilenet_v2_frozen_linear_probe,611,197,"[28.290720802307128, 29.565888315200805]",0.07038980000652373,0.0037845999468117952,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\mobilenet_v2_frozen_linear_probe_fold1.joblib
+1,palette_histogram_baseline,611,197,"[28.290720802307128, 29.565888315200805]",0.035655400017276406,0.0016701999702490866,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\palette_histogram_baseline_fold1.joblib
+2,dino_frozen_linear_probe,688,120,"[28.415666563797, 29.686935041999817]",0.08600619999924675,0.0010446000378578901,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\dino_frozen_linear_probe_fold2.joblib
+2,mobilenet_v2_frozen_linear_probe,688,120,"[28.415666563797, 29.686935041999817]",0.08746299997437745,0.0023886000271886587,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\mobilenet_v2_frozen_linear_probe_fold2.joblib
+2,palette_histogram_baseline,688,120,"[28.415666563797, 29.686935041999817]",0.03861769998911768,0.0004929999704472721,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\palette_histogram_baseline_fold2.joblib
+3,dino_frozen_linear_probe,611,197,"[28.43688666534424, 29.696008895874023]",0.06691069999942556,0.0008512000204063952,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\dino_frozen_linear_probe_fold3.joblib
+3,mobilenet_v2_frozen_linear_probe,611,197,"[28.43688666534424, 29.696008895874023]",0.06576859997585416,0.0032691999804228544,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\mobilenet_v2_frozen_linear_probe_fold3.joblib
+3,palette_histogram_baseline,611,197,"[28.43688666534424, 29.696008895874023]",0.03973199997562915,0.000525799987372011,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\palette_histogram_baseline_fold3.joblib
+4,dino_frozen_linear_probe,671,137,"[28.404570148468018, 29.696019485473634]",0.07994019996840507,0.0007679000264033675,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\dino_frozen_linear_probe_fold4.joblib
+4,mobilenet_v2_frozen_linear_probe,671,137,"[28.404570148468018, 29.696019485473634]",0.07807930000126362,0.0019945999956689775,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\mobilenet_v2_frozen_linear_probe_fold4.joblib
+4,palette_histogram_baseline,671,137,"[28.404570148468018, 29.696019485473634]",0.04566299996804446,0.0004964999970979989,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\palette_histogram_baseline_fold4.joblib
+5,dino_frozen_linear_probe,651,157,"[28.44774030685425, 29.760603609085088]",0.07454010000219569,0.0009094999986700714,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\dino_frozen_linear_probe_fold5.joblib
+5,mobilenet_v2_frozen_linear_probe,651,157,"[28.44774030685425, 29.760603609085088]",0.08183909999206662,0.0020106000010855496,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\mobilenet_v2_frozen_linear_probe_fold5.joblib
+5,palette_histogram_baseline,651,157,"[28.44774030685425, 29.760603609085088]",0.043094599968753755,0.0005987000185996294,Thermal_Model\evaluation\grouped_cv\fold_checkpoints\palette_histogram_baseline_fold5.joblib

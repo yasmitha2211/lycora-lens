@@ -1,0 +1,27 @@
+{
+  "model_id": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+  "backbone": "DINOv3 ViT-B/16",
+  "feature_dim": 768,
+  "num_classes": 10,
+  "class_names": [
+    "Bacterial_spot",
+    "Early_blight",
+    "Healthy",
+    "Late_blight",
+    "Leaf_Mold",
+    "MosaicVirus",
+    "Septoria_leaf_spot",
+    "Spider_mites_Two_spotted_spider_mite",
+    "Target_Spot",
+    "YellowLeaf__Curl_Virus"
+  ],
+  "processor_directory": "processor",
+  "training_seed": 42,
+  "validation_fraction": 0.2,
+  "training_samples": 12808,
+  "validation_samples": 3203,
+  "best_epoch": 11,
+  "best_validation_accuracy": 0.9859506712457071,
+  "training_duration_seconds": 8930.93,
+  "backbone_frozen": true
+}

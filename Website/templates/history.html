@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_text.history }} · Lycora Lens{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">Lycora Lens</span><h1>{{ page_text.history }}</h1><p>{{ page_text.history_intro }}</p></section>
+{% if records %}
+<div class="history-list">
+    {% for record in records %}
+    <article class="history-card">
+        <p class="history-date"><strong>{{ page_text.history_date }}:</strong> <time>{{ record.created_at }}</time></p>
+        <dl><div><dt>{{ page_text.history_rgb }}</dt><dd>{{ record.rgb_disease|replace('_', ' ') }}{% if record.rgb_confidence is not none %} · {{ '%.1f'|format(record.rgb_confidence * 100) }}%{% endif %}</dd></div>
+            <div><dt>{{ page_text.history_thermal }}</dt><dd>{{ record.thermal_severity|title }}{% if record.thermal_confidence is not none %} · {{ '%.1f'|format(record.thermal_confidence * 100) }}%{% endif %}</dd></div></dl>
+        <a class="button button-primary" href="{{ url_for('history_detail', analysis_id=record.id) }}">{{ page_text.history_details }}</a>
+    </article>
+    {% endfor %}
+</div>
+{% if pages > 1 %}<nav class="pagination" aria-label="{{ page_text.history }}">
+    {% if page > 1 %}<a class="button button-quiet" href="{{ url_for('history', page=page-1) }}">{{ page_text.previous }}</a>{% endif %}
+    <span>{{ page_text.page }} {{ page }} {{ page_text.of }} {{ pages }}</span>
+    {% if page < pages %}<a class="button button-quiet" href="{{ url_for('history', page=page+1) }}">{{ page_text.next }}</a>{% endif %}
+</nav>{% endif %}
+{% else %}<div class="empty-state"><h2>{{ page_text.history_empty }}</h2></div>{% endif %}
+{% endblock %}

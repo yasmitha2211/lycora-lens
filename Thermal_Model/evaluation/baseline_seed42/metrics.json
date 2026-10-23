@@ -1,0 +1,73 @@
+{
+  "split": "existing stratified random validation split; seed 42; 20%; no retraining",
+  "train_rows": 646,
+  "validation_rows": 162,
+  "validation_class_counts": {
+    "LOW": 54,
+    "MEDIUM": 54,
+    "HIGH": 54
+  },
+  "device": "cpu",
+  "model_name": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "accuracy": 0.5617283950617284,
+  "balanced_accuracy": 0.5617283950617283,
+  "macro_f1": 0.5542598241752584,
+  "weighted_f1": 0.5542598241752584,
+  "majority_class_baseline_accuracy": 0.3333333333333333,
+  "confusion_matrix_labels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+  ],
+  "confusion_matrix": [
+    [
+      30,
+      14,
+      10
+    ],
+    [
+      21,
+      21,
+      12
+    ],
+    [
+      9,
+      5,
+      40
+    ]
+  ],
+  "classification_report": {
+    "LOW": {
+      "precision": 0.5,
+      "recall": 0.5555555555555556,
+      "f1-score": 0.5263157894736842,
+      "support": 54.0
+    },
+    "MEDIUM": {
+      "precision": 0.525,
+      "recall": 0.3888888888888889,
+      "f1-score": 0.44680851063829785,
+      "support": 54.0
+    },
+    "HIGH": {
+      "precision": 0.6451612903225806,
+      "recall": 0.7407407407407407,
+      "f1-score": 0.6896551724137931,
+      "support": 54.0
+    },
+    "accuracy": 0.5617283950617284,
+    "macro avg": {
+      "precision": 0.5567204301075268,
+      "recall": 0.5617283950617283,
+      "f1-score": 0.5542598241752584,
+      "support": 162.0
+    },
+    "weighted avg": {
+      "precision": 0.5567204301075269,
+      "recall": 0.5617283950617284,
+      "f1-score": 0.5542598241752584,
+      "support": 162.0
+    }
+  },
+  "mean_max_probability": 0.495527704556783
+}

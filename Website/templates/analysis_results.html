@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}{{ text('analysis_results') }} · Lycora Lens{% endblock %}
+{% block content %}
+<section class="dashboard-hero results-hero">
+    <div>
+        <span class="eyebrow">{{ text('analysis_title') }}</span>
+        <h1>{{ text('analysis_results') }}</h1>
+        {% if not analysis_complete %}<p>{{ text('fusion_incomplete') }}</p>{% endif %}
+    </div>
+    <div class="hero-leaf" aria-hidden="true">✿</div>
+</section>
+
+<div class="result-images">
+    <figure><img src="{{ rgb_preview }}" alt="{{ text('upload_rgb') }}"><figcaption>{{ text('upload_rgb') }}</figcaption></figure>
+    <figure><img src="{{ thermal_preview }}" alt="{{ text('upload_thermal') }}"><figcaption>{{ text('upload_thermal') }}</figcaption></figure>
+</div>
+
+<section class="prediction-grid" aria-label="{{ text('analysis_results') }}">
+    <article class="prediction-card">
+        <h2>{{ text('rgb_result') }}</h2>
+        {% if results.rgb.error is defined %}
+            <p class="result-error">{{ text('rgb_failed') }}</p>
+        {% else %}
+            <p class="result-label">{{ text('predicted_disease') }}</p>
+            <p class="result-value">{{ results.rgb.disease|replace('_', ' ') }}</p>
+            {% if results.rgb.confidence is not none %}
+                <p>{{ text('confidence') }}: {{ '%.1f'|format(results.rgb.confidence * 100) }}%</p>
+            {% endif %}
+            {% if results.rgb.probabilities %}
+                <details><summary>{{ text('probabilities') }}</summary>
+                    <ul class="probability-list">
+                        {% for class_name, probability in results.rgb.probabilities.items() %}
+                            <li><span>{{ class_name|replace('_', ' ') }}</span><span>{{ '%.1f'|format(probability * 100) }}%</span></li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            {% endif %}
+        {% endif %}
+    </article>
+
+    <article class="prediction-card">
+        <h2>{{ text('thermal_result') }}</h2>
+        {% if results.thermal.error is defined %}
+            <p class="result-error">{{ text('thermal_failed') }}</p>
+        {% else %}
+            <p class="result-label">{{ text('predicted_severity') }}</p>
+            <p class="result-value">{{ results.thermal.severity }}</p>
+            {% if results.thermal.confidence is not none %}
+                <p>{{ text('confidence') }}: {{ '%.1f'|format(results.thermal.confidence * 100) }}%</p>
+            {% endif %}
+            {% if results.thermal.probabilities %}
+                <details><summary>{{ text('probabilities') }}</summary>
+                    <ul class="probability-list">
+                        {% for class_name, probability in results.thermal.probabilities.items() %}
+                            <li><span>{{ class_name }}</span><span>{{ '%.1f'|format(probability * 100) }}%</span></li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            {% endif %}
+        {% endif %}
+    </article>
+</section>
+
+<section class="combined-card">
+    <h2>{{ text('combined_assessment') }}</h2>
+    {% if results.fusion.assessment %}
+        <p>{{ results.fusion.assessment }}</p>
+    {% else %}
+        <p class="result-error">{{ text('fusion_incomplete') }}</p>
+    {% endif %}
+    <h3>{{ text('recommendation') }}</h3>
+    {% if results.fusion.recommendation %}
+        <p>{{ results.fusion.recommendation }}</p>
+    {% else %}
+        <p>{{ text('cautious_recommendation') }}</p>
+    {% endif %}
+    <h3>{{ text('limitations') }}</h3>
+    {% if results.fusion.limitations %}
+        <p>{{ results.fusion.limitations }}</p>
+    {% else %}
+        <p>{{ text('independent_predictions') }}</p>
+        <p>{{ text('experimental_warning') }}</p>
+    {% endif %}
+</section>
+
+<section class="recommendations-card" aria-labelledby="recommendations-title">
+    <h2 id="recommendations-title">{{ recommendations.title }}</h2>
+    <div class="recommendation-summary">
+        <p><strong>{{ recommendations.disease_label }}:</strong>
+            {% if recommendations.disease %}{{ recommendations.disease|replace('_', ' ') }}{% else %}—{% endif %}
+        </p>
+        <p><strong>{{ recommendations.severity_label }}:</strong>
+            {% if recommendations.severity_display %}{{ recommendations.severity_display }}{% elif recommendations.severity %}{{ recommendations.severity }}{% else %}—{% endif %}
+        </p>
+    </div>
+
+    {% if recommendations.status == 'ready' %}
+        <h3>{{ recommendations.next_steps_title }}</h3>
+        <ul class="recommendation-list">
+            {% for item in recommendations.recommendations %}
+                <li><p>{{ item.action }}</p><small><strong>{{ recommendations.reason_label }}:</strong> {{ item.reason }}</small></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if recommendations.uncertainty_warnings %}
+        <h3>{{ recommendations.uncertainty_title }}</h3>
+        <ul class="warning-list">
+            {% for warning in recommendations.uncertainty_warnings %}<li>{{ warning }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if recommendations.expert_help %}
+        <h3>{{ recommendations.expert_title }}</h3>
+        <p>{{ recommendations.expert_help }}</p>
+    {% endif %}
+</section>
+
+<form method="post" action="{{ url_for('clear_analysis', result_id=result_id) }}" class="clear-analysis">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="button button-primary" type="submit">{{ text('clear_analysis') }}</button>
+</form>
+{% endblock %}

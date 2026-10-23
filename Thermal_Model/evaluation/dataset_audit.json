@@ -1,0 +1,474 @@
+{
+  "dataset_csv": "Thermal_Model\\results\\thermal_dataset.csv",
+  "image_directory": "Thermal_Model\\TMSL21\\Flir images",
+  "csv_rows": 808,
+  "unique_filenames": 808,
+  "missing_image_files": [],
+  "decoded_images": 808,
+  "corrupt_images": [],
+  "formats": {
+    "JPEG": 808
+  },
+  "dimensions": {
+    "320x240": 39,
+    "640x480": 769
+  },
+  "image_modes": {
+    "RGB": 808
+  },
+  "class_distribution": {
+    "LOW": 269,
+    "MEDIUM": 270,
+    "HIGH": 269
+  },
+  "duplicate_file_hash_groups": [
+    [
+      "1_block_8_img_20210713_132907_981.jpg",
+      "img_20210713_132907_981.jpg"
+    ],
+    [
+      "1_block_9_img_20210713_132929_631.jpg",
+      "img_20210713_132929_631.jpg"
+    ],
+    [
+      "2_block_1_img_20210713_133053_929.jpg",
+      "img_20210713_133053_929.jpg"
+    ],
+    [
+      "2_block_2_img_20210713_133116_659.jpg",
+      "img_20210713_133116_659.jpg"
+    ],
+    [
+      "2_block_3_img_20210713_133140_029.jpg",
+      "img_20210713_133140_029.jpg"
+    ],
+    [
+      "2_block_4_img_20210713_133201_653.jpg",
+      "img_20210713_133201_653.jpg"
+    ],
+    [
+      "2_block_5_img_20210713_133230_250.jpg",
+      "img_20210713_133230_250.jpg"
+    ],
+    [
+      "2_block_6_img_20210713_133252_974.jpg",
+      "img_20210713_133252_974.jpg"
+    ],
+    [
+      "2_block_7_img_20210713_133320_092.jpg",
+      "img_20210713_133320_092.jpg"
+    ],
+    [
+      "2_block_8_img_20210713_133343_623.jpg",
+      "img_20210713_133343_623.jpg"
+    ],
+    [
+      "2_block_9_img_20210713_133405_111.jpg",
+      "img_20210713_133405_111.jpg"
+    ],
+    [
+      "3_block_1_img_20210713_133557_902.jpg",
+      "img_20210713_133557_902.jpg"
+    ],
+    [
+      "3_block_2_img_20210713_133618_664.jpg",
+      "img_20210713_133618_664.jpg"
+    ],
+    [
+      "3_block_3_img_20210713_133640_598.jpg",
+      "img_20210713_133640_598.jpg"
+    ],
+    [
+      "3_block_4_img_20210713_133704_593.jpg",
+      "img_20210713_133704_593.jpg"
+    ],
+    [
+      "3_block_5_img_20210713_133726_595.jpg",
+      "img_20210713_133726_595.jpg"
+    ],
+    [
+      "3_block_6_img_20210713_133904_385.jpg",
+      "img_20210713_133904_385.jpg"
+    ],
+    [
+      "3_block_7_img_20210713_133924_496.jpg",
+      "img_20210713_133924_496.jpg"
+    ],
+    [
+      "3_block_8_img_20210713_133959_028.jpg",
+      "img_20210713_133959_028.jpg"
+    ],
+    [
+      "3_block_9_img_20210713_134020_151.jpg",
+      "img_20210713_134020_151.jpg"
+    ],
+    [
+      "4_block_1_img_20210713_134447_515.jpg",
+      "img_20210713_134447_515.jpg"
+    ],
+    [
+      "4_block_2_img_20210713_134504_953.jpg",
+      "img_20210713_134504_953.jpg"
+    ],
+    [
+      "4_block_3_img_20210713_134531_151.jpg",
+      "img_20210713_134531_151.jpg"
+    ],
+    [
+      "4_block_4_img_20210713_134549_117.jpg",
+      "img_20210713_134549_117.jpg"
+    ],
+    [
+      "4_block_5_img_20210713_134609_088.jpg",
+      "img_20210713_134609_088.jpg"
+    ],
+    [
+      "4_block_6_img_20210713_134638_158.jpg",
+      "img_20210713_134638_158.jpg"
+    ],
+    [
+      "4_block_7_img_20210713_134704_665.jpg",
+      "img_20210713_134704_665.jpg"
+    ],
+    [
+      "4_block_8_img_20210713_134727_165.jpg",
+      "img_20210713_134727_165.jpg"
+    ],
+    [
+      "4_block_9_img_20210713_134747_027.jpg",
+      "img_20210713_134747_027.jpg"
+    ],
+    [
+      "Radiation_1_img_20210713_134822_218.jpg",
+      "img_20210713_134822_218.jpg"
+    ],
+    [
+      "Radiation_2_img_20210713_134848_647.jpg",
+      "img_20210713_134848_647.jpg"
+    ],
+    [
+      "Radiation_3_img_20210713_134919_713.jpg",
+      "img_20210713_134919_713.jpg"
+    ]
+  ],
+  "duplicate_groups_crossing_split": [
+    [
+      "2_block_3_img_20210713_133140_029.jpg",
+      "img_20210713_133140_029.jpg"
+    ],
+    [
+      "2_block_7_img_20210713_133320_092.jpg",
+      "img_20210713_133320_092.jpg"
+    ],
+    [
+      "2_block_8_img_20210713_133343_623.jpg",
+      "img_20210713_133343_623.jpg"
+    ],
+    [
+      "3_block_2_img_20210713_133618_664.jpg",
+      "img_20210713_133618_664.jpg"
+    ],
+    [
+      "3_block_3_img_20210713_133640_598.jpg",
+      "img_20210713_133640_598.jpg"
+    ],
+    [
+      "3_block_4_img_20210713_133704_593.jpg",
+      "img_20210713_133704_593.jpg"
+    ],
+    [
+      "4_block_2_img_20210713_134504_953.jpg",
+      "img_20210713_134504_953.jpg"
+    ],
+    [
+      "4_block_7_img_20210713_134704_665.jpg",
+      "img_20210713_134704_665.jpg"
+    ],
+    [
+      "4_block_8_img_20210713_134727_165.jpg",
+      "img_20210713_134727_165.jpg"
+    ],
+    [
+      "Radiation_2_img_20210713_134848_647.jpg",
+      "img_20210713_134848_647.jpg"
+    ]
+  ],
+  "near_duplicate_candidates_dhash_le_2": [
+    {
+      "left": "1_block_8_img_20210713_132907_981.jpg",
+      "right": "img_20210713_132907_981.jpg",
+      "distance": 0
+    },
+    {
+      "left": "1_block_9_img_20210713_132929_631.jpg",
+      "right": "img_20210713_132929_631.jpg",
+      "distance": 0
+    },
+    {
+      "left": "2_block_1_img_20210713_133053_929.jpg",
+      "right": "img_20210713_133053_929.jpg",
+      "distance": 0
+    },
+    {
+      "left": "2_block_2_img_20210713_133116_659.jpg",
+      "right": "img_20210713_133116_659.jpg",
+      "distance": 0
+    },
+    {
+      "left": "2_block_3_img_20210713_133140_029.jpg",
+      "right": "img_20210713_133140_029.jpg",
+      "distance": 0
+    },
+    {
+      "left": "2_block_4_img_20210713_133201_653.jpg",
+      "right": "img_20210713_133201_653.jpg",
+      "distance": 0
+    },
+    {
+      "left": "2_block_5_img_20210713_133230_250.jpg",
+      "right": "img_20210713_133230_250.jpg",
+      "distance": 0
+    },
+    {
+      "left": "2_block_6_img_20210713_133252_974.jpg",
+      "right": "img_20210713_133252_974.jpg",
+      "distance": 0
+    },
+    {
+      "left": "2_block_7_img_20210713_133320_092.jpg",
+      "right": "img_20210713_133320_092.jpg",
+      "distance": 0
+    },
+    {
+      "left": "2_block_8_img_20210713_133343_623.jpg",
+      "right": "img_20210713_133343_623.jpg",
+      "distance": 0
+    },
+    {
+      "left": "2_block_9_img_20210713_133405_111.jpg",
+      "right": "img_20210713_133405_111.jpg",
+      "distance": 0
+    },
+    {
+      "left": "3_block_1_img_20210713_133557_902.jpg",
+      "right": "img_20210713_133557_902.jpg",
+      "distance": 0
+    },
+    {
+      "left": "3_block_2_img_20210713_133618_664.jpg",
+      "right": "img_20210713_133618_664.jpg",
+      "distance": 0
+    },
+    {
+      "left": "3_block_3_img_20210713_133640_598.jpg",
+      "right": "img_20210713_133640_598.jpg",
+      "distance": 0
+    },
+    {
+      "left": "3_block_4_img_20210713_133704_593.jpg",
+      "right": "img_20210713_133704_593.jpg",
+      "distance": 0
+    },
+    {
+      "left": "3_block_5_img_20210713_133726_595.jpg",
+      "right": "img_20210713_133726_595.jpg",
+      "distance": 0
+    },
+    {
+      "left": "3_block_6_img_20210713_133904_385.jpg",
+      "right": "img_20210713_133904_385.jpg",
+      "distance": 0
+    },
+    {
+      "left": "3_block_7_img_20210713_133924_496.jpg",
+      "right": "img_20210713_133924_496.jpg",
+      "distance": 0
+    },
+    {
+      "left": "3_block_8_img_20210713_133959_028.jpg",
+      "right": "img_20210713_133959_028.jpg",
+      "distance": 0
+    },
+    {
+      "left": "3_block_9_img_20210713_134020_151.jpg",
+      "right": "img_20210713_134020_151.jpg",
+      "distance": 0
+    },
+    {
+      "left": "4_block_1_img_20210713_134447_515.jpg",
+      "right": "img_20210713_134447_515.jpg",
+      "distance": 0
+    },
+    {
+      "left": "4_block_2_img_20210713_134504_953.jpg",
+      "right": "img_20210713_134504_953.jpg",
+      "distance": 0
+    },
+    {
+      "left": "4_block_3_img_20210713_134531_151.jpg",
+      "right": "img_20210713_134531_151.jpg",
+      "distance": 0
+    },
+    {
+      "left": "4_block_4_img_20210713_134549_117.jpg",
+      "right": "img_20210713_134549_117.jpg",
+      "distance": 0
+    },
+    {
+      "left": "4_block_5_img_20210713_134609_088.jpg",
+      "right": "img_20210713_134609_088.jpg",
+      "distance": 0
+    },
+    {
+      "left": "4_block_6_img_20210713_134638_158.jpg",
+      "right": "img_20210713_134638_158.jpg",
+      "distance": 0
+    },
+    {
+      "left": "4_block_7_img_20210713_134704_665.jpg",
+      "right": "img_20210713_134704_665.jpg",
+      "distance": 0
+    },
+    {
+      "left": "4_block_8_img_20210713_134727_165.jpg",
+      "right": "img_20210713_134727_165.jpg",
+      "distance": 0
+    },
+    {
+      "left": "4_block_9_img_20210713_134747_027.jpg",
+      "right": "img_20210713_134747_027.jpg",
+      "distance": 0
+    },
+    {
+      "left": "Radiation_1_img_20210713_134822_218.jpg",
+      "right": "img_20210713_134822_218.jpg",
+      "distance": 0
+    },
+    {
+      "left": "Radiation_2_img_20210713_134848_647.jpg",
+      "right": "img_20210713_134848_647.jpg",
+      "distance": 0
+    },
+    {
+      "left": "Radiation_3_img_20210713_134919_713.jpg",
+      "right": "img_20210713_134919_713.jpg",
+      "distance": 0
+    }
+  ],
+  "split": {
+    "method": "stratified random file split",
+    "seed": 42,
+    "train_rows": 646,
+    "validation_rows": 162,
+    "filename_overlap": 0,
+    "groups_in_both_splits": [
+      "1_block_1",
+      "1_block_2",
+      "1_block_3",
+      "1_block_4",
+      "1_block_5",
+      "1_block_6",
+      "1_block_7",
+      "1_block_8",
+      "1_block_9",
+      "2_block_1",
+      "2_block_2",
+      "2_block_3",
+      "2_block_4",
+      "2_block_5",
+      "2_block_6",
+      "2_block_7",
+      "2_block_8",
+      "2_block_9",
+      "3_block_1",
+      "3_block_2",
+      "3_block_3",
+      "3_block_4",
+      "3_block_5",
+      "3_block_6",
+      "3_block_7",
+      "3_block_8",
+      "3_block_9",
+      "4_block_1",
+      "4_block_2",
+      "4_block_3",
+      "4_block_4",
+      "4_block_5",
+      "4_block_6",
+      "4_block_7",
+      "4_block_8",
+      "4_block_9"
+    ],
+    "group_pattern_count": 127
+  },
+  "label_thresholds_celsius": {
+    "low_medium": 28.39909378604889,
+    "medium_high": 29.686957296943664
+  },
+  "train_only_thresholds_celsius": {
+    "low_medium": 28.399153101921083,
+    "medium_high": 29.686927252769472
+  },
+  "validation_labels_changed_using_train_thresholds": 0,
+  "thermal_score_by_class": {
+    "count": {
+      "HIGH": 269.0,
+      "LOW": 269.0,
+      "MEDIUM": 270.0
+    },
+    "mean": {
+      "HIGH": 32.35695,
+      "LOW": 27.5111,
+      "MEDIUM": 28.9942
+    },
+    "std": {
+      "HIGH": 3.02797,
+      "LOW": 0.73283,
+      "MEDIUM": 0.37536
+    },
+    "min": {
+      "HIGH": 29.69237,
+      "LOW": 23.99446,
+      "MEDIUM": 28.39939
+    },
+    "25%": {
+      "HIGH": 30.14087,
+      "LOW": 27.04487,
+      "MEDIUM": 28.66537
+    },
+    "50%": {
+      "HIGH": 30.94981,
+      "LOW": 27.69883,
+      "MEDIUM": 28.9761
+    },
+    "75%": {
+      "HIGH": 33.6869,
+      "LOW": 28.13798,
+      "MEDIUM": 29.30309
+    },
+    "max": {
+      "HIGH": 41.81824,
+      "LOW": 28.3884,
+      "MEDIUM": 29.68681
+    }
+  },
+  "leaf_pixels_min_max": [
+    2880,
+    2896
+  ],
+  "csv_nulls": {
+    "filename": 0,
+    "min_temperature": 0,
+    "max_temperature": 0,
+    "mean_temperature": 0,
+    "median_temperature": 0,
+    "leaf_pixels": 0,
+    "leaf_min_temperature": 0,
+    "leaf_max_temperature": 0,
+    "leaf_mean_temperature": 0,
+    "leaf_median_temperature": 0,
+    "thermal_score": 0,
+    "severity": 0,
+    "group": 0
+  }
+}

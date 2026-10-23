@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ text('register_title') }} · Lycora Lens{% endblock %}
+{% block content %}
+<section class="auth-layout register-layout">
+    <div class="welcome-panel">
+        <span class="eyebrow">LYCORA LENS</span><h1>{{ text('register_title') }}</h1><p>{{ text('register_intro') }}</p>
+        <div class="field-art" aria-hidden="true"><span class="sun"></span><span class="field field-one"></span><span class="field field-two"></span><span class="field field-three"></span><span class="plant plant-one">♧</span><span class="plant plant-two">♧</span></div>
+    </div>
+    <div class="auth-card">
+        <h2>{{ text('register_title') }}</h2>
+        <p class="muted">{{ text('register_intro') }}</p>
+        <form method="post" action="{{ url_for('register') }}" class="form-stack">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="name">{{ text('name') }}</label><input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+            <label for="identity">{{ text('identity') }}</label><input id="identity" name="identity" type="text" autocomplete="username" minlength="3" maxlength="254" required>
+            <label for="password">{{ text('password') }}</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <label for="confirm_password">{{ text('confirm_password') }}</label><input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required>
+            <button class="button button-primary button-wide" type="submit">{{ text('register') }}</button>
+        </form>
+        <p class="auth-switch">{{ text('already_account') }} <a href="{{ url_for('login') }}">{{ text('sign_in_link') }}</a></p>
+    </div>
+</section>
+{% endblock %}

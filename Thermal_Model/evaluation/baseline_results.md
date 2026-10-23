@@ -1,0 +1,3 @@
+# Verified original thermal baseline
+
+The saved DINOv3 ViT-S/16 checkpoint was evaluated without retraining on its original seed-42, stratified random split (646 train / 162 validation). The reproduced accuracy is 56.1728%, balanced accuracy 56.1728%, macro F1 0.5543, and weighted F1 0.5543. Ten exact duplicate pairs cross this random split, so this figure is not a leakage-free estimate of performance on unseen capture groups. These metrics measure agreement with the current temperature-percentile pseudo-labels, not expert-confirmed disease severity. See `baseline_seed42/baseline_report.md` for class metrics and confusion matrix artifacts.

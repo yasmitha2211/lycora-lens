@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_text.analytics }} · Lycora Lens{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">Lycora Lens</span><h1>{{ page_text.analytics }}</h1><p>{{ page_text.analytics_intro }}</p></section>
+{% if total %}
+<section class="analytics-summary" aria-label="{{ page_text.chart_summary }}"><article class="metric-card"><strong>{{ total }}</strong><span>{{ page_text.total_analyses }}</span></article></section>
+<div class="analytics-grid">
+    <section class="chart-card"><h2>{{ page_text.disease_distribution }}</h2><p class="chart-caption">{{ page_text.count_label }}</p><ul class="bar-chart" aria-label="{{ page_text.disease_distribution }}">
+        {% for row in diseases %}<li><span class="bar-label">{{ row.label|replace('_', ' ') }}</span><span class="bar-track"><span class="bar-fill" style="width: {{ (row['count'] * 100 / max_disease)|round|int }}%"></span></span><strong>{{ row['count'] }}</strong></li>{% endfor %}
+    </ul></section>
+    <section class="chart-card"><h2>{{ page_text.severity_distribution }}</h2><p class="chart-caption">{{ page_text.count_label }}</p><ul class="bar-chart" aria-label="{{ page_text.severity_distribution }}">
+        {% for row in severities %}<li><span class="bar-label">{{ row.label|title }}</span><span class="bar-track"><span class="bar-fill bar-thermal" style="width: {{ (row['count'] * 100 / max_severity)|round|int if max_severity else 0 }}%"></span></span><strong>{{ row['count'] }}</strong></li>{% endfor %}
+    </ul></section>
+    <section class="chart-card chart-card-wide"><h2>{{ page_text.over_time }}</h2><p class="chart-caption">{{ page_text.count_label }}</p>
+        <ul class="timeline-chart" aria-label="{{ page_text.over_time }}">{% for row in over_time %}<li><time>{{ row.label }}</time><span class="bar-track"><span class="bar-fill" style="width: {{ (row['count'] * 100 / max_day)|round|int if max_day else 0 }}%"></span></span><strong>{{ row['count'] }}</strong></li>{% endfor %}</ul>
+    </section>
+</div>
+<p class="analytics-note">{{ page_text.analytics_intro }}</p>
+{% else %}<div class="empty-state"><h2>{{ page_text.analytics_empty }}</h2></div>{% endif %}
+{% endblock %}

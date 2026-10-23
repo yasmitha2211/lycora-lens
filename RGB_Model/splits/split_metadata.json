@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "validation_fraction": 0.2,
+  "training_samples": 12808,
+  "validation_samples": 3203,
+  "class_names": [
+    "Bacterial_spot",
+    "Early_blight",
+    "Healthy",
+    "Late_blight",
+    "Leaf_Mold",
+    "MosaicVirus",
+    "Septoria_leaf_spot",
+    "Spider_mites_Two_spotted_spider_mite",
+    "Target_Spot",
+    "YellowLeaf__Curl_Virus"
+  ],
+  "model_id": "facebook/dinov3-vitb16-pretrain-lvd1689m"
+}

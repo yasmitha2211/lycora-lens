@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ current_language() }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4e9">
+    <title>{% block title %}Lycora Lens{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('dashboard') if farmer else url_for('login') }}" aria-label="Lycora Lens">
+            <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Leaf and lens logo">
+                <circle cx="24" cy="24" r="22" fill="#e6f0df"/>
+                <path d="M33.8 12.8C22.7 13.2 14.7 17 13 24.3c-1.1 4.8 2 8.6 7 8.2 7.4-.6 11.5-8.6 13.8-19.7Z" fill="#39764a"/>
+                <path d="M13.8 35c4.1-7 9-11.3 15.1-15" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.5"/>
+                <circle cx="33.4" cy="32.6" r="6.2" fill="none" stroke="#d18c42" stroke-width="2.7"/>
+                <path d="m38 37 4 4" stroke="#d18c42" stroke-linecap="round" stroke-width="2.7"/>
+            </svg>
+            <span class="brand-copy"><strong>Lycora Lens</strong><small>{{ text('brand_tagline') }}</small></span>
+        </a>
+        <nav class="primary-nav" aria-label="{{ page_text.about }}">
+            <a href="{{ url_for('about') }}">{{ page_text.about }}</a>
+            {% if farmer %}
+            <a href="{{ url_for('dashboard') }}">{{ text('dashboard') }}</a>
+            <a href="{{ url_for('history') }}">{{ page_text.history }}</a>
+            <a href="{{ url_for('analytics') }}">{{ page_text.analytics }}</a>
+            <a href="{{ url_for('assistant') }}">{{ page_text.assistant }}</a>
+            {% endif %}
+        </nav>
+        <div class="topbar-actions">
+            <form class="language-form" action="{{ url_for('set_language') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
+                <label for="language">{{ text('language') }}</label>
+                <select id="language" name="language" onchange="this.form.submit()" aria-label="{{ text('choose_language') }}">
+                    <option value="en" {{ 'selected' if current_language() == 'en' else '' }}>{{ text('english') }}</option>
+                    <option value="ta" {{ 'selected' if current_language() == 'ta' else '' }}>{{ text('tamil') }}</option>
+                    <option value="hi" {{ 'selected' if current_language() == 'hi' else '' }}>{{ text('hindi') }}</option>
+                </select>
+            </form>
+            {% if farmer %}
+            <form action="{{ url_for('logout') }}" method="post" class="logout-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="button button-quiet" type="submit">{{ text('logout') }}</button>
+            </form>
+            {% endif %}
+        </div>
+    </header>
+    <main class="page-shell">
+        {% with notices = get_flashed_messages(with_categories=true) %}
+            {% if notices %}<div class="notices" role="status" aria-live="polite">
+                {% for category, message in notices %}<p class="notice notice-{{ category }}">{{ message }}</p>{% endfor %}
+            </div>{% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">Lycora Lens <span aria-hidden="true">·</span> {{ text('local_notice') }}</footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_text.assistant }} · Lycora Lens{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">Lycora Lens</span><h1>{{ page_text.assistant }}</h1><p>{{ page_text.assistant_intro }}</p></section>
+<section class="assistant-card" aria-label="{{ page_text.assistant }}">
+    <p class="muted assistant-retention">{{ page_text.assistant_persistence }}</p>
+    <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        {% if conversation %}
+            {% for item in conversation %}<article class="chat-message chat-{{ item.role }}"><strong>{{ page_text.assistant if item.role == 'assistant' else page_text.assistant_question }}</strong><p>{{ item.content }}</p></article>{% endfor %}
+        {% else %}<p class="chat-welcome">{{ page_text.assistant_welcome }}</p>{% endif %}
+    </div>
+    <div class="assistant-controls">
+        <label for="analysis_id">{{ page_text.assistant_analysis }}</label>
+        <select id="analysis_id" name="analysis_id">
+            <option value="">{{ page_text.assistant_no_analysis }}</option>
+            {% for analysis in analyses %}<option value="{{ analysis.id }}">{{ analysis.created_at }} · {{ analysis.rgb_disease or '—' }} / {{ analysis.thermal_severity or '—' }}</option>{% endfor %}
+        </select>
+    </div>
+    <p class="example-title">{{ page_text.assistant_examples }}</p>
+    <div class="question-examples">
+        <button class="button button-quiet example-question" type="button">{{ page_text.assistant_example_1 }}</button>
+        <button class="button button-quiet example-question" type="button">{{ page_text.assistant_example_2 }}</button>
+        <button class="button button-quiet example-question" type="button">{{ page_text.assistant_example_3 }}</button>
+    </div>
+    <form id="assistant-form" class="assistant-form">
+        <input id="assistant-csrf" type="hidden" value="{{ csrf_token() }}">
+        <label for="question">{{ page_text.assistant_question }}</label>
+        <textarea id="question" name="question" rows="3" maxlength="1200" required></textarea>
+        <div class="assistant-actions"><button id="assistant-send" class="button button-primary" type="submit">{{ page_text.assistant_send }}</button><span id="assistant-status" role="status" aria-live="polite"></span></div>
+    </form>
+    <form method="post" action="{{ url_for('assistant_clear') }}" class="clear-chat-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button button-quiet" type="submit">{{ page_text.assistant_clear }}</button>
+    </form>
+</section>
+<script>
+(() => {
+    const form = document.getElementById('assistant-form');
+    const input = document.getElementById('question');
+    const chat = document.getElementById('chat-messages');
+    const button = document.getElementById('assistant-send');
+    const status = document.getElementById('assistant-status');
+    const labels = {user: {{ page_text.assistant_question|tojson }}, assistant: {{ page_text.assistant|tojson }}, loading: {{ page_text.assistant_loading|tojson }}, retry: {{ page_text.assistant_retry|tojson }}};
+    let lastQuestion = '';
+    let sending = false;
+    function renderAnswer(container, content) {
+        const lines = String(content || '').split(/\r?\n/);
+        let paragraph = [];
+        const flush = () => {
+            if (!paragraph.length) return;
+            const p = document.createElement('p'); p.textContent = paragraph.join('\n');
+            container.append(p); paragraph = [];
+        };
+        lines.forEach(line => {
+            const heading = line.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/);
+            if (heading && heading[1].trim()) {
+                flush();
+                const h = document.createElement('h3'); h.textContent = heading[1].trim();
+                container.append(h);
+            } else if (/^\s*#{1,6}\s*$/.test(line)) {
+                flush(); // Ignore a dangling Markdown heading marker.
+            } else if (!line.trim()) {
+                flush();
+            } else {
+                paragraph.push(line);
+            }
+        });
+        flush();
+    }
+    function addMessage(role, content) {
+        const card = document.createElement('article'); card.className = `chat-message chat-${role}`;
+        const heading = document.createElement('strong'); heading.textContent = labels[role];
+        card.append(heading);
+        if (role === 'assistant') renderAnswer(card, content);
+        else { const text = document.createElement('p'); text.textContent = content; card.append(text); }
+        chat.append(card); card.scrollIntoView({block: 'nearest'});
+        return card;
+    }
+    chat.querySelectorAll('.chat-assistant p').forEach(p => {
+        const content = p.textContent; p.remove(); renderAnswer(p.parentElement, content);
+    });
+    async function sendQuestion(question) {
+        if (sending || !question || question.length > 1200) return;
+        sending = true;
+        lastQuestion = question; addMessage('user', question);
+        const loading = addMessage('assistant', labels.loading); button.disabled = true; status.textContent = labels.loading;
+        try {
+            const response = await fetch({{ url_for('assistant_chat')|tojson }}, {
+                method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRF-Token': document.getElementById('assistant-csrf').value},
+                body: JSON.stringify({question, analysis_id: document.getElementById('analysis_id').value})
+            });
+            const result = await response.json(); loading.remove();
+            if (!response.ok || !result.ok) {
+                const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'button button-quiet retry-question'; retry.textContent = labels.retry;
+                retry.addEventListener('click', () => sendQuestion(lastQuestion));
+                const error = addMessage('assistant', result.error || {{ page_text.assistant_error|tojson }}); error.append(retry); status.textContent = result.error || '';
+            } else { addMessage('assistant', result.answer); status.textContent = ''; }
+        } catch (_) {
+            loading.remove(); const error = addMessage('assistant', {{ page_text.assistant_error|tojson }});
+            const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'button button-quiet retry-question'; retry.textContent = labels.retry;
+            retry.addEventListener('click', () => sendQuestion(lastQuestion)); error.append(retry); status.textContent = {{ page_text.assistant_error|tojson }};
+        } finally { sending = false; button.disabled = false; }
+    }
+    form.addEventListener('submit', event => { event.preventDefault(); const value = input.value.trim(); if (value) { input.value = ''; sendQuestion(value); } });
+    document.querySelectorAll('.example-question').forEach(example => example.addEventListener('click', () => { input.value = example.textContent.trim(); input.focus(); }));
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_text.about }} · Lycora Lens{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">Lycora Lens</span><h1>{{ page_text.about }}</h1><p>{{ page_text.about_intro }}</p></section>
+<div class="about-grid">
+    <section class="about-card"><h2>{{ page_text.about_objective_title }}</h2><p>{{ page_text.about_objective }}</p></section>
+    <section class="about-card"><h2>{{ page_text.about_pipeline_title }}</h2><p>{{ page_text.about_pipeline }}</p></section>
+    <section class="about-card"><h2>{{ page_text.about_models_title }}</h2><p>{{ page_text.about_rgb }}</p><p>{{ page_text.about_thermal }}</p><p>{{ page_text.about_advice }}</p></section>
+    <section class="about-card"><h2>{{ page_text.about_technology_title }}</h2><p>{{ page_text.about_technology }}</p></section>
+    <section class="about-card about-card-wide"><h2>{{ page_text.about_limits_title }}</h2><p>{{ page_text.about_limits }}</p></section>
+</div>
+{% endblock %}

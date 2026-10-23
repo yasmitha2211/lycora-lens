@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "folds": 5,
+  "groups": "union of filename-derived capture prefixes and exact SHA-256 duplicate image identities",
+  "thresholds": "per-fold percentiles of training-fold thermal_score only (33.33, 66.67)",
+  "models": [
+    "DINOv3 ViT-S/16 frozen linear probe",
+    "MobileNetV2 frozen linear probe",
+    "RGB palette histogram baseline"
+  ],
+  "features": "DINOv3 CLS embeddings; MobileNetV2 global-average pooled pretrained features; RGB colour histograms (not calibrated temperatures)",
+  "classifier": "sklearn StandardScaler + LogisticRegression(C=1.0, max_iter=2000)",
+  "device": "cpu",
+  "note": "No candidate checkpoints were saved or integrated because labels and thermal extraction could not be independently validated."
+}

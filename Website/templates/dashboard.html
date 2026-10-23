@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ text('dashboard') }} · Lycora Lens{% endblock %}
+{% block content %}
+<section class="dashboard-hero">
+    <div><span class="eyebrow">{{ text('dashboard') }}</span><h1>{{ text('welcome', name=farmer['name'] if farmer else '') }}</h1><p>{{ text('dashboard_intro') }}</p></div>
+    <div class="hero-leaf" aria-hidden="true">✿</div>
+</section>
+<nav class="dashboard-nav" aria-label="{{ text('dashboard') }}"><a class="nav-current" href="{{ url_for('dashboard') }}">{{ text('dashboard') }}</a></nav>
+<section class="analysis-card">
+    <div class="analysis-icon" aria-hidden="true">⌕</div>
+    <div class="analysis-content">
+        <h2>{{ text('analysis_title') }}</h2>
+        <p>{{ text('analysis_placeholder') }}</p>
+        <form class="analysis-form" method="post" action="{{ url_for('analyze') }}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <p class="upload-instructions">{{ text('upload_instructions') }}</p>
+            <div class="upload-grid">
+                <div class="upload-panel">
+                    <label for="rgb_image">{{ text('upload_rgb') }}</label>
+                    <input id="rgb_image" name="rgb_image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+                    <img id="rgb_preview" class="image-preview" alt="{{ text('preview') }}" hidden>
+                </div>
+                <div class="upload-panel">
+                    <label for="thermal_image">{{ text('upload_thermal') }}</label>
+                    <input id="thermal_image" name="thermal_image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+                    <img id="thermal_preview" class="image-preview" alt="{{ text('preview') }}" hidden>
+                </div>
+            </div>
+            <button class="button button-primary" type="submit">{{ text('analyze') }}</button>
+        </form>
+    </div>
+</section>
+<script>
+    for (const [inputId, previewId] of [['rgb_image', 'rgb_preview'], ['thermal_image', 'thermal_preview']]) {
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+        input.addEventListener('change', () => {
+            if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
+            const file = input.files && input.files[0];
+            if (!file) {
+                preview.removeAttribute('src');
+                preview.hidden = true;
+                return;
+            }
+            const objectUrl = URL.createObjectURL(file);
+            preview.dataset.objectUrl = objectUrl;
+            preview.src = objectUrl;
+            preview.hidden = false;
+        });
+    }
+</script>
+{% endblock %}

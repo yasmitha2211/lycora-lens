@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+# Local account and analysis databases
+*.sqlite3
+*.sqlite
+*.db
+Website/lycora_lens.sqlite3
+Website/instance/*.sqlite3
+# Training data and generated artifacts
+RGB_Model/dataset/
+Thermal_Model/dataset/
+RGB_Model/results/
+Thermal_Model/results/
+**/backups/
+# Runtime uploads are temporary and must not enter source control
+Website/.temporary_uploads/
